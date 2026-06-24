@@ -1,11 +1,6 @@
 import './style.css';
 
-// サンプルペア
-const pairs = [
-  { question: 'サンプル質問1', answer: 'サンプル回答1' },
-  { question: 'サンプル質問2', answer: 'サンプル回答2' },
-  { question: 'サンプル質問3', answer: 'サンプル回答3' },
-];
+const pairs = [];
 
 function renderPairs() {
   const list = document.getElementById('pairsList');
@@ -32,7 +27,6 @@ document.querySelector('#app').innerHTML = `
   </div>
 `;
 
-// 削除ボタンの処理（イベント委譲）
 document.getElementById('pairsList').addEventListener('click', (e) => {
   if (e.target.classList.contains('delete-btn')) {
     const index = parseInt(e.target.getAttribute('data-index'), 10);
@@ -41,5 +35,4 @@ document.getElementById('pairsList').addEventListener('click', (e) => {
   }
 });
 
-// 初期表示
 renderPairs();
