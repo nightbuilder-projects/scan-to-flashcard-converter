@@ -22,11 +22,26 @@ document.querySelector('#app').innerHTML = `
     <h2>テキスト入力</h2>
     <textarea id="textInput" rows="5" cols="40" placeholder="テキストを入力してください"></textarea>
     <br/><br/>
+    <div>
+      <input type="text" id="questionInput" placeholder="質問を入力、またはテキストエリアからセット" />
+      <button id="setQuestionBtn">質問にセット</button>
+    </div>
+    <br/>
+    <div>
+      <input type="text" id="answerInput" placeholder="回答を入力、またはテキストエリアからセット" />
+      <button id="setAnswerBtn">回答にセット</button>
+    </div>
+    <br/>
+    <div>
+      <button id="addPairBtn">ペア追加</button>
+    </div>
+    <br/>
     <h2>質問・回答ペア一覧</h2>
     <ul id="pairsList"></ul>
   </div>
 `;
 
+// Event delegation for delete buttons
 document.getElementById('pairsList').addEventListener('click', (e) => {
   if (e.target.classList.contains('delete-btn')) {
     const index = parseInt(e.target.getAttribute('data-index'), 10);
@@ -35,4 +50,45 @@ document.getElementById('pairsList').addEventListener('click', (e) => {
   }
 });
 
+// Set question from textarea selection
+document.getElementById('setQuestionBtn').addEventListener('click', () => {
+  const textarea = document.getElementById('textInput');
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const selectedText = textarea.value.substring(start, end);
+  if (selectedText.trim()) {
+    document.getElementById('questionInput').value = selectedText;
+  } else {
+    alert('テキストを選択してください');
+  }
+});
+
+// Set answer from textarea selection
+document.getElementById('setAnswerBtn').addEventListener('click', () => {
+  const textarea = document.getElementById('textInput');
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const selectedText = textarea.value.substring(start, end);
+  if (selectedText.trim()) {
+    document.getElementById('answerInput').value = selectedText;
+  } else {
+    alert('テキストを選択してください');
+  }
+});
+
+// Add pair
+document.getElementById('addPairBtn').addEventListener('click', () => {
+  const question = document.getElementById('questionInput').value.trim();
+  const answer = document.getElementById('answerInput').value.trim();
+  if (!question || !answer) {
+    alert('質問と回答の両方を入力してください');
+    return;
+  }
+  pairs.push({ question, answer });
+  document.getElementById('questionInput').value = '';
+  document.getElementById('answerInput').value = '';
+  renderPairs();
+});
+
+// Initial render
 renderPairs();
