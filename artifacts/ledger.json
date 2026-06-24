@@ -1,0 +1,21 @@
+{
+  "spent_jpy": 7.9403073,
+  "calls": 11,
+  "in_tokens": 25428,
+  "out_tokens": 42227,
+  "by_model": {
+    "deepseek-v4-pro": {
+      "calls": 10,
+      "jpy": 7.9403073,
+      "in": 23044,
+      "out": 42165
+    },
+    "gemini-3.1-flash-lite": {
+      "calls": 1,
+      "jpy": 0.0,
+      "in": 2384,
+      "out": 62
+    }
+  },
+  "started_at": 1782328690.116409
+}
