@@ -18,6 +18,9 @@ document.querySelector('#app').innerHTML = `
   <div>
     <h2>画像アップロード</h2>
     <input type="file" accept="image/*" id="imageUpload" />
+    <div id="imagePreview">
+      <span id="noImageText">画像が選択されていません</span>
+    </div>
     <br/><br/>
     <h2>テキスト入力</h2>
     <textarea id="textInput" rows="5" cols="40" placeholder="テキストを入力してください"></textarea>
@@ -40,6 +43,20 @@ document.querySelector('#app').innerHTML = `
     <ul id="pairsList"></ul>
   </div>
 `;
+
+// Image preview functionality
+document.getElementById('imageUpload').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(event) {
+    const preview = document.getElementById('imagePreview');
+    if (preview) {
+      preview.innerHTML = `<img src="${event.target.result}" alt="プレビュー" style="max-width: 100%; max-height: 300px;">`;
+    }
+  };
+  reader.readAsDataURL(file);
+});
 
 // Event delegation for delete buttons
 document.getElementById('pairsList').addEventListener('click', (e) => {
