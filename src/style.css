@@ -1,0 +1,11 @@
+body {
+  font-family: sans-serif;
+  margin: 2rem;
+}
+h2 {
+  margin-bottom: 0.5rem;
+}
+textarea {
+  width: 100%;
+  max-width: 500px;
+}
